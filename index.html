@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Gusto - Product Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🍕</span>
+                <h1>Pizza Gusto</h1>
+            </div>
+            <nav>
+                <a href="#" class="active">Pizzen verwalten</a>
+                <a href="#">Bestellungen</a>
+                <a href="#">Einstellungen</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Pizza Angebot bearbeiten</h2>
+                <div class="user-profile">
+                    <span class="user-name">Admin</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <div class="editor-grid">
+                <!-- Editor Form -->
+                <section class="card editor-card">
+                    <div class="card-header">
+                        <h3>Pizza Details</h3>
+                    </div>
+                    <form id="pizza-form" class="pizza-form">
+                        <div class="form-group">
+                            <label for="pizza-name">Name der Pizza</label>
+                            <input type="text" id="pizza-name" placeholder="z.B. Margherita Speciale" value="Margherita" autocomplete="off">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pizza-price">Preis (€)</label>
+                                <input type="number" id="pizza-price" step="0.50" value="8.50" autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label for="pizza-category">Kategorie</label>
+                                <select id="pizza-category">
+                                    <option>Klassisch</option>
+                                    <option>Vegan</option>
+                                    <option>Spezial</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pizza-description">Beschreibung</label>
+                            <textarea id="pizza-description" rows="4" placeholder="Beschreibe deine Pizza...">Frische Tomatensauce, Mozzarella di Bufala, frisches Basilikum und feinstes Olivenöl.</textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Bild hinzufügen</label>
+                            <div class="image-upload-zone" id="drop-zone">
+                                <input type="file" id="pizza-image" accept="image/*" hidden>
+                                <div class="upload-content">
+                                    <span class="upload-icon">📸</span>
+                                    <p>Bild hierher ziehen oder <span>durchsuchen</span></p>
+                                </div>
+                                <img id="image-preview" src="" alt="Vorschau" class="hidden">
+                            </div>
+                        </div>
+
+                        <div class="actions">
+                            <button type="button" id="btn-preview" class="btn btn-secondary">Vorschau öffnen</button>
+                            <button type="submit" class="btn btn-primary">Zum System hinzufügen</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Small Visual Preview (Sticky) -->
+                <section class="card quick-view-card">
+                    <div class="card-header">
+                        <h3>Status</h3>
+                    </div>
+                    <div class="status-indicator">
+                        <span class="dot active"></span>
+                        <span>Live auf der Webseite</span>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="stat">
+                            <span class="label">Beliebtheit</span>
+                            <div class="progress-bar"><div class="progress" style="width: 85%"></div></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Slide-out Preview Drawer -->
+        <div id="preview-drawer" class="preview-drawer">
+            <div class="drawer-overlay"></div>
+            <div class="drawer-content">
+                <div class="drawer-header">
+                    <h3>Live-Vorschau</h3>
+                    <div class="view-toggles">
+                        <button id="toggle-desktop" class="active">Desktop</button>
+                        <button id="toggle-mobile">Mobil</button>
+                    </div>
+                    <button id="close-preview" class="close-btn">&times;</button>
+                </div>
+                
+                <div class="preview-viewport-container">
+                    <div id="preview-viewport" class="viewport-desktop">
+                        <!-- Simulated Website Content -->
+                        <div class="website-mockup">
+                            <nav class="mock-nav">
+                                <div class="mock-logo">Pizza Gusto</div>
+                                <div class="mock-links">
+                                    <span>Speisekarte</span>
+                                    <span>Über uns</span>
+                                    <span>Kontakt</span>
+                                </div>
+                            </nav>
+                            
+                            <div class="pizza-card-preview">
+                                <div class="pizza-image-container">
+                                    <img id="preview-display-image" src="pizza_placeholder.png" alt="Pizza">
+                                </div>
+                                <div class="pizza-info">
+                                    <div class="pizza-header">
+                                        <h2 id="preview-display-name">Margherita</h2>
+                                        <span class="price-tag" id="preview-display-price">8.50 €</span>
+                                    </div>
+                                    <p id="preview-display-description">Frische Tomatensauce, Mozzarella di Bufala, frisches Basilikum und feinstes Olivenöl.</p>
+                                    <button class="add-to-cart">In den Warenkorb</button>
+                                </div>
+                            </div>
+
+                            <footer class="mock-footer">
+                                &copy; 2026 Pizza Gusto. Alle Rechte vorbehalten.
+                            </footer>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="notification" class="notification hidden">
+        <span class="success-icon">✓</span>
+        <p>Erfolgreich zum System hinzugefügt!</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
